@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company ERP Dashboard</title>
+  <!-- Modern Clean Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Dynamic Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Reliable Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- Main Dashboard Wrapper -->
+  <div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Muhammad Shahzaib</span>
+        <button id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close sidebar">&times;</button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="#" class="menu-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Overview
+        </a>
+        <a href="#charts" class="menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Analytics
+        </a>
+        <a href="#recent-hires" class="menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Employees
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Connected to <strong>Neon PostgreSQL</strong></p>
+        <div class="status-indicator">
+          <span class="pulse-dot"></span> Live Mode
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel Component -->
+    <main class="main-content">
+
+      <!-- Top Action bar -->
+      <header class="content-header">
+        <button id="mobile-toggle-btn" class="mobile-toggle-btn" aria-label="Open sidebar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="header-titles">
+          <h1>Corporate Dashboard</h1>
+          <p class="subtitle">Live reflections directly from Neon relational database</p>
+        </div>
+        <div class="header-actions">
+          <button id="seed-db-btn" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+            </svg>
+            Re-Initialize & Seed DB
+          </button>
+        </div>
+      </header>
+
+      <!-- Status Toast / Alert -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- KPI Summary Cards Grid Component -->
+      <section class="kpi-grid">
+        <!-- Card 1 -->
+        <div class="kpi-card">
+          <div class="kpi-icon-container bg-blue-light">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-label">Total Employees</span>
+            <h3 id="stat-employees" class="kpi-value">-</h3>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="kpi-card">
+          <div class="kpi-icon-container bg-purple-light">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+              </path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-label">Departments</span>
+            <h3 id="stat-departments" class="kpi-value">-</h3>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="kpi-card">
+          <div class="kpi-icon-container bg-green-light">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-label">Total Revenue</span>
+            <h3 id="stat-revenue" class="kpi-value">$0</h3>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="kpi-card">
+          <div class="kpi-icon-container bg-red-light">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+              <line x1="1" y1="10" x2="23" y2="10"></line>
+            </svg>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-label">Total Expenses</span>
+            <h3 id="stat-expenses" class="kpi-value">$0</h3>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="kpi-card">
+          <div class="kpi-icon-container bg-orange-light">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <div class="kpi-info">
+            <span class="kpi-label">Net Profit</span>
+            <h3 id="stat-profit" class="kpi-value">$0</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Charts Grid Component -->
+      <section id="charts" class="charts-grid">
+        <!-- Chart Container 1: Financials -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h4>Cash Flow Breakdown</h4>
+            <span class="badge">Real-Time</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chartFinancials"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart Container 2: Employees per Department -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h4>Staff Strength by Department</h4>
+            <span class="badge">Employees count</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chartDepartments"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart Container 3: Project Budgets -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h4>Active Project Budgets</h4>
+            <span class="badge">Relational Link</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chartProjects"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart Container 4: Asset Conditions -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h4>Company Inventory Asset Status</h4>
+            <span class="badge">Asset breakdown</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chartAssets"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Live Data Records Component (No fake data!) -->
+      <section id="recent-hires" class="table-section">
+        <div class="table-card">
+          <div class="table-header-flex">
+            <div>
+              <h3>Recent Employee Hires (Live Query)</h3>
+              <p>Live tuples fetched from the <code>employees</code> relation using cross-joins with <code>jobs</code>
+                and <code>departments</code>.</p>
+            </div>
+            <button id="add-employee-btn" class="btn btn-green">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              + Add Employee
+            </button>
+          </div>
+          <div class="table-wrapper">
+            <table id="employees-table">
+              <thead>
+                <tr>
+                  <th>Employee Name</th>
+                  <th>Job Title</th>
+                  <th>Department</th>
+                  <th>Hire Date</th>
+                  <th style="text-align: right; padding-right: 32px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="5" class="text-center text-muted">Loading live database tuples...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Simple and Clean Corporate Modal Dialog Component -->
+  <div id="employee-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Add New Employee</h3>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+      <form id="employee-form" class="modal-form">
+        <!-- Hidden input field to store employee ID when editing -->
+        <input type="hidden" id="employee-id">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" required placeholder="e.g. Amit">
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" required placeholder="e.g. Sharma">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="e.g. amit@company.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" placeholder="e.g. 9876543210">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="job-select">Job Title</label>
+            <select id="job-select" required>
+              <option value="">Select a Job</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dept-select">Department</label>
+            <select id="dept-select" required>
+              <option value="">Select a Department</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="salary">Annual Salary ($)</label>
+            <input type="number" id="salary" required min="1000" placeholder="e.g. 75000">
+          </div>
+          <div class="form-group">
+            <label for="hire-date">Hire Date</label>
+            <input type="date" id="hire-date" required>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-btn" class="btn btn-cancel">Cancel</button>
+          <button type="submit" id="save-employee-btn" class="btn btn-save">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Component JS Logic -->
+  <script src="app.js"></script>
+</body>
+
+</html>
